@@ -27,6 +27,7 @@ struct stUser
     string UserName;
     string Password;
     int Permission;
+    bool MarkForDelete = false;
 };
 
 vector<string> SplitString(string S1, string Delim)
@@ -568,6 +569,102 @@ void ShowAllUsersScreen()
     cout << "\n_______________________________________________________";
     cout << "_________________________________________\n"
          << endl;
+}
+
+string ReadUserName()
+{
+    string UserName = "";
+    cout << "\nPlease enter Username? ";
+    getline(cin >> ws,UserName);
+    return UserName;
+}
+
+void PrintUserCard(stUser User)
+{
+    cout << "\nThe following are the User details:\n";
+    cout << "-----------------------------------";
+    cout << "\nUser Name: " << User.UserName;
+    cout << "\nPassword : " << User.Password;
+    cout << "\nPermission : " << User.Permission;
+    cout << "\n-----------------------------------\n";
+}
+
+bool MarkUserForDeleteByUserName(string UserName, vector<stUser> &vUsers)
+{
+    for (stUser &U : vUsers)
+    {
+        if (U.UserName == UserName)
+        {
+            U.MarkForDelete = true;
+            return true;
+        }
+    }
+    return false;
+}
+
+vector<stUser> SaveUsersDataToFile(string FileName, vector<stUser> vUsers)
+{
+    fstream MyFile;
+    MyFile.open(FileName, ios::out); // overwrite
+    string DataLine;
+    if (MyFile.is_open())
+    {
+        for (stUser U : vUsers)
+        {
+            if (U.MarkForDelete == false)
+            {
+                // we only write records that are not marked for
+                DataLine = ConvertRecordToLine(U);
+                MyFile << DataLine << endl;
+            }
+        }
+        MyFile.close();
+    }
+    return vUsers;
+}
+
+bool FindUserByUserName(string UserName, vector<stUser> vUsers, stUser &User)
+{
+    for (stUser U : vUsers)
+    {
+        if (U.UserName == UserName)
+        {
+            User = U;
+            return true;
+        }
+    }
+    return false;
+}
+
+bool DeleteUserByUserName(string UserName, vector<stUser> &vUsers)
+{
+    stUser User;
+    char Answer = 'n';
+    if (FindUserByUserName(UserName, vUsers, User))
+    {
+        if(UserName == "admin")
+        {
+            cout<<"\n\nYou cannot Delete This User.";
+        }else{
+        PrintUserCard(User);
+        cout << "\n\nAre you sure you want delete this User? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            MarkUserForDeleteByUserName(UserName, vUsers);
+            SaveUsersDataToFile(ClientsFileName, vUsers);
+            // Refresh Clients
+            vUsers = LoadUsersDataFromFile(UsersFileName);
+            cout << "\n\nUser Deleted Successfully.";
+            return true;
+        }
+    }
+    }
+    else
+    {
+        cout << "\nUser with User Name (" << UserName << ") is Not Found!";
+    }
+    return false;
 }
 
 string ReadClientAccountNumber()
