@@ -6,6 +6,8 @@
 using namespace std;
 const string ClientsFileName = "Clients.txt";
 
+const string UsersFileName = "Users.txt";
+
 void ShowMainMenue();
 
 void ShowTransactionMenue();
@@ -18,6 +20,13 @@ struct sClient
     string Phone;
     double AccountBalance;
     bool MarkForDelete = false;
+};
+
+struct stUser
+{
+    string UserName;
+    string Password;
+    int Permission;
 };
 
 vector<string> SplitString(string S1, string Delim)
@@ -463,6 +472,102 @@ void WithDraw(string AccountNumber)
         cin >> AccountNumber;
         Deposit(AccountNumber);
     }
+}
+
+stUser ConvertLinetoRecordForUser(string Line, string Seperator = "#//#")
+{
+    stUser User;
+    vector<string> vUserData;
+    vUserData = SplitString(Line, Seperator);
+    User.UserName = vUserData[0];
+    User.Password = vUserData[1];
+    User.Permission = stoi(vUserData[2]);
+    return User;
+}
+
+string ConvertRecordToLine(stUser User, string Seperator = "#//#")
+{
+    string stUserRecord = "";
+    stUserRecord += User.UserName + Seperator;
+    stUserRecord += User.Password + Seperator;
+    stUserRecord += to_string(User.Permission);
+    return stUserRecord;
+}
+
+bool UserExistsByAccountNumber(string UserName, string FileName)
+{
+    vector<stUser> vUser;
+    fstream MyFile;
+    MyFile.open(FileName, ios::in); // read Mode
+    if (MyFile.is_open())
+    {
+        string Line;
+        stUser User;
+        while (getline(MyFile, Line))
+        {
+            User = ConvertLinetoRecordForUser(Line);
+            if (User.UserName == UserName)
+            {
+                MyFile.close();
+                return true;
+            }
+            vUser.push_back(User);
+        }
+        MyFile.close();
+    }
+    return false;
+}
+
+vector<stUser> LoadUsersDataFromFile(string FileName)
+{
+    vector<stUser> vUsers;
+    fstream MyFile;
+    MyFile.open(FileName, ios::in); // read Mode
+    if (MyFile.is_open())
+    {
+        string Line;
+        stUser User;
+        while (getline(MyFile, Line))
+        {
+            User = ConvertLinetoRecordForUser(Line);
+            vUsers.push_back(User);
+        }
+        MyFile.close();
+    }
+    return vUsers;
+}
+
+void PrintUserRecordLine(stUser User)
+{
+    cout << "| " << setw(15) << left << User.UserName;
+    cout << "| " << setw(10) << left << User.Password;
+    cout << "| " << setw(15) << left << User.Permission;
+}
+
+void ShowAllUsersScreen()
+{
+    vector<stUser> vUsers = LoadUsersDataFromFile(UsersFileName);
+    cout << "\n\t\t\t\t\tUsers List (" << vUsers.size() << ")  User(s).";
+    cout << "\n_______________________________________________________";
+    cout << "_________________________________________\n"
+         << endl;
+    cout << "| " << left << setw(15) << "suer Name";
+    cout << "| " << left << setw(10) << "Password";
+    cout << "| " << left << setw(15) << "Permission";
+    cout << "\n_______________________________________________________";
+    cout << "_________________________________________\n"
+         << endl;
+    if (vUsers.size() == 0)
+        cout << "\t\t\t\tNo Users Available In the System!";
+    else
+        for (stUser User : vUsers)
+        {
+            PrintUserRecordLine(User);
+            cout << endl;
+        }
+    cout << "\n_______________________________________________________";
+    cout << "_________________________________________\n"
+         << endl;
 }
 
 string ReadClientAccountNumber()
