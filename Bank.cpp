@@ -12,6 +12,8 @@ void ShowMainMenue();
 
 void ShowTransactionMenue();
 
+void ShowManageUsersMenue();
+
 struct stPermission{
     short ListClients = 1;
     short AddNewClient = 2;
@@ -1067,6 +1069,21 @@ void ShowTransactionMenue()
     cout << "===========================================\n";
     PerfromTransactionMenueOption(enTransactionMenueOptions(ReadTransactionMenueOption()));
 
+}
+
+void ShowManageUsersMenue()
+{
+    system("cls");
+    cout << "===========================================\n";
+    cout << "\t\tManage Users Menue Screen\n";
+    cout << "===========================================\n";
+    cout << "\t[1] List Users.\n";
+    cout << "\t[2] Add New User.\n";
+    cout << "\t[3] Delete User.\n";
+    cout << "\t[4] Update User.\n";
+    cout << "\t[5] Find User.\n";
+    cout << "\t[6] Main Menue.\n";
+    cout << "===========================================\n";
 }
 
 int main()
