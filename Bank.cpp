@@ -687,8 +687,7 @@ void ReadUserPermission(stUser &User)
 
     if(toupper(answer) == 'Y')
     {
-    User.Permission |= (Permission.ListClients | Permission.AddNewClient | Permission.DeleteClient | Permission.UpdateClient |
-    Permission.FindClient | Permission.Transaction | Permission.Transaction);
+    User.Permission = -1;
     }
     else{
         cout << "\nDo you want to give access to :";
