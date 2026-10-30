@@ -792,7 +792,7 @@ void AddNewUser()
 {
     stUser User;
     User = ReadNewUser();
-    AddDataLineToFile(ClientsFileName, ConvertRecordToLine(User));
+    AddDataLineToFile(UsersFileName, ConvertRecordToLine(User));
 }
 
 void AddNewUsers()
