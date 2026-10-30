@@ -910,6 +910,16 @@ enum enTransactionMenueOptions
     emainMenue = 4
 };
 
+enum enManageUsersMenueOptions
+{
+    eListUsers = 1,
+    eAddNewUser = 2,
+    eDeleteUser = 3,
+    eUpdateUser = 4,
+    eFindUser = 5,
+    eMaineMenue = 6
+};
+
 void GoBackToMainMenue()
 {
     cout << "\n\nPress any key to go back to Main Menue...";
