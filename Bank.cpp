@@ -507,7 +507,7 @@ string ConvertRecordToLine(stUser User, string Seperator = "#//#")
     return stUserRecord;
 }
 
-bool UserExistsByAccountNumber(string UserName, string FileName)
+bool UserExistsByUserName(string UserName, string FileName)
 {
     vector<stUser> vUser;
     fstream MyFile;
@@ -1200,6 +1200,27 @@ void ShowManageUsersMenue()
     PerfromManageUserMenueOption(enManageUsersMenueOptions(ReadManageUserMenueOption()));
 }
 
+void ShowLoginScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tLogin Screen";
+    cout << "\n-----------------------------------\n";
+}
+
+void Login()
+{
+    ShowLoginScreen();
+    stUser User;
+    vector <stUser> vUsers = LoadUsersDataFromFile(UsersFileName);
+    do
+    {
+    cout<<"\nEnter Username? ";
+    getline(cin >> ws,User.UserName);
+    cout<<"\nEnter Password? ";
+    getline(cin,User.Password);
+    }while(FindUserByUserName(User.UserName,vUsers,User));
+    ShowMainMenue();
+}
 int main()
 {
     ShowMainMenue();
