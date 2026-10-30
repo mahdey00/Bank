@@ -12,6 +12,16 @@ void ShowMainMenue();
 
 void ShowTransactionMenue();
 
+struct stPermission{
+    short ListClients = 1;
+    short AddNewClient = 2;
+    short DeleteClient = 4;
+    short UpdateClient = 8;
+    short FindClient = 16;
+    short Transaction =32;
+    short Management = 64;
+};
+
 struct sClient
 {
     string AccountNumber;
@@ -664,6 +674,106 @@ bool DeleteUserByUserName(string UserName, vector<stUser> &vUsers)
     {
         cout << "\nUser with User Name (" << UserName << ") is Not Found!";
     }
+    return false;
+}
+
+void ReadUserPermission(stUser &User)
+{
+    char answer = 'n';
+    stPermission Permission;
+    User.Permission = 0;
+    cout << "\nDo you want to give full access? y/n? ";
+    cin >> answer;
+
+    if(toupper(answer) == 'Y')
+    {
+    User.Permission |= (Permission.ListClients | Permission.AddNewClient | Permission.DeleteClient | Permission.UpdateClient |
+    Permission.FindClient | Permission.Transaction | Permission.Transaction);
+    }
+    else{
+        cout << "\nDo you want to give access to :";
+        cout << "\nShow Client List? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission = User.Permission | Permission.ListClients;
+
+        cout << "\nAdd New Client ? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.AddNewClient;
+
+        cout << "\nDelete Client ? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.DeleteClient;
+
+        cout << "\nUpdate Client ? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.UpdateClient;
+
+        cout << "\nFind Client ? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.FindClient;
+
+        cout << "\nTransactions? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.Transaction;
+
+        cout << "\nManage User? y/n? ";
+        cin >> answer;
+        if(toupper(answer) == 'Y')
+        User.Permission |= Permission.Management;
+    }
+}
+
+stUser ChangeUserRecord(string UserName)
+{
+    stUser User;
+    User.UserName = UserName;
+    cout << "\n\nEnter password? ";
+    getline(cin >> ws, User.Password);
+    ReadUserPermission(User);
+    return User;
+}
+
+bool UpdateUserByUsername(string UserName, vector<stUser> &vUsers)
+{
+    stUser User;
+    char Answer = 'n';
+    if (FindUserByUserName(UserName, vUsers, User))
+    {
+        if(User.UserName == "admin")
+        {
+            cout<<"\n\nYou cannot Update This User.";
+        }
+        else{
+        PrintUserCard(User);
+        cout << "\n\nAre you sure you want update this user? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            for (stUser &U : vUsers)
+            {
+                if (U.UserName == UserName)
+                {
+                    U = ChangeUserRecord(UserName);
+                    break;
+                }
+            }
+            SaveUsersDataToFile(ClientsFileName, vUsers);
+            cout << "\n\nUser Updated Successfully.";
+            return true;
+        }
+    }
+}
+    else
+    {
+        cout << "\nUser with Account Number (" << UserName << ") is Not Found!";
+    }
+
     return false;
 }
 
