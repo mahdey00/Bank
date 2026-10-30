@@ -777,6 +777,37 @@ bool UpdateUserByUsername(string UserName, vector<stUser> &vUsers)
     return false;
 }
 
+stUser ReadNewUser()
+{
+    stUser User;
+    cout << "\nEnter Username? ";
+    cin >> User.UserName;
+    cout << "\nEnter Password? ";
+    cin >> User.Password;
+    ReadUserPermission(User);
+    return User;
+}
+
+void AddNewUser()
+{
+    stUser User;
+    User = ReadNewUser();
+    AddDataLineToFile(ClientsFileName, ConvertRecordToLine(User));
+}
+
+void AddNewUsers()
+{
+    char AddMore = 'Y';
+    do
+    {
+        // system("cls");
+        cout << "Adding New User:\n\n";
+        AddNewUser();
+        cout << "\nUser Added Successfully, do you want to add more Users? Y / N? ";
+        cin >> AddMore;
+    } while (toupper(AddMore) == 'Y');
+}
+
 string ReadClientAccountNumber()
 {
     string AccountNumber = "";
