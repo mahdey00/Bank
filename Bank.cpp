@@ -975,6 +975,49 @@ enum enManageUsersMenueOptions
     eMaineMenue = 6
 };
 
+bool CheckPermissionInMainMenue(int PermissionUser,enMainMenueOptions MainMenueOptions)
+{
+    stPermission Permission;
+    switch(MainMenueOptions)
+    {
+        case enMainMenueOptions::eListClients:
+        {
+            return ((PermissionUser & Permission.ListClients) == Permission.ListClients)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eAddNewClient:
+        {
+            return ((PermissionUser & Permission.AddNewClient) == Permission.AddNewClient)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eDeleteClient:
+        {
+            return ((PermissionUser & Permission.DeleteClient) == Permission.DeleteClient)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eUpdateClient:
+        {
+            return ((PermissionUser & Permission.UpdateClient) == Permission.UpdateClient)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eFindClient:
+        {
+            return ((PermissionUser & Permission.FindClient) == Permission.FindClient)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eTransaction:
+        {
+            return ((PermissionUser & Permission.Transaction) == Permission.Transaction)? true:false;
+            break;
+        }
+         case enMainMenueOptions::eManageUsers:
+        {
+            return ((PermissionUser & Permission.Management) == Permission.Management)? true:false;
+            break;
+        }
+    }
+}
+
 void GoBackToMainMenue()
 {
     cout << "\n\nPress any key to go back to Main Menue...";
