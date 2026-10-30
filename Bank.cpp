@@ -1009,6 +1009,14 @@ short ReadTransactionMenueOption()
     return Choice;
 }
 
+short ReadManageUserMenueOption()
+{
+    cout << "Choose what do you want to do? [1 to 6]? ";
+    short Choice = 0;
+    cin >> Choice;
+    return Choice;
+}
+
 void PerfromMainMenueOption(enMainMenueOptions MainMenueOption)
 {
     switch (MainMenueOption)
@@ -1189,6 +1197,7 @@ void ShowManageUsersMenue()
     cout << "\t[5] Find User.\n";
     cout << "\t[6] Main Menue.\n";
     cout << "===========================================\n";
+    PerfromManageUserMenueOption(enManageUsersMenueOptions(ReadManageUserMenueOption()));
 }
 
 int main()
