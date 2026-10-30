@@ -893,6 +893,56 @@ void ShowEndScreen()
     cout << "\n-----------------------------------\n";
 }
 
+void ShowListUsersScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tList Users Screen";
+    cout << "\n-----------------------------------\n";
+    ShowAllUsersScreen();
+}
+
+void ShowAddNewUserScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tAdd New User Screen";
+    cout << "\n-----------------------------------\n";
+    AddNewUsers();
+}
+
+void ShowDeleteUerScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tDelete User Screen";
+    cout << "\n-----------------------------------\n";
+    vector <stUser> vUsers = LoadUsersDataFromFile(UsersFileName);
+    string UserName = ReadUserName();
+    DeleteUserByUserName(UserName,vUsers);
+}
+
+void ShowUpdateUserScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tUpdate User Screen";
+    cout << "\n-----------------------------------\n";
+    vector <stUser> vUsers = LoadUsersDataFromFile(UsersFileName);
+    string UserName = ReadUserName();
+    UpdateUserByUsername(UserName,vUsers);
+}
+
+void ShowFindUserScreen()
+{
+    cout << "\n-----------------------------------\n";
+    cout << "\tFind User Screen";
+    cout << "\n-----------------------------------\n";
+    vector <stUser> vUsers = LoadUsersDataFromFile(UsersFileName);
+    stUser User;
+    string UserName = ReadUserName();
+    if (FindUserByUserName(UserName,vUsers, User))
+        PrintUserCard(User);
+    else
+        cout << "\nUser with Account Number[" << UserName << "] is not found!";
+}
+
 enum enMainMenueOptions
 {
     eListClients = 1,
