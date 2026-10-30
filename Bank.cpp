@@ -986,6 +986,13 @@ void GoBackTotransactionMenue()
     ShowTransactionMenue();
 }
 
+void GoBackToManageUserMenue()
+{
+    cout << "\n\nPress any key to go back to Main Menue...";
+    system("pause>0");
+    ShowManageUsersMenue();
+}
+
 short ReadMainMenueOption()
 {
     cout << "Choose what do you want to do? [1 to 7]? ";
@@ -1083,6 +1090,54 @@ void PerfromTransactionMenueOption(enTransactionMenueOptions TransactionMenueOpt
         }
         case enTransactionMenueOptions::emainMenue:
         {
+            ShowMainMenue();
+            break;
+        }
+    }
+}
+
+void PerfromManageUserMenueOption(enManageUsersMenueOptions ManageUsersMenueOptions)
+{
+    switch(ManageUsersMenueOptions)
+    {
+        case enManageUsersMenueOptions::eListUsers:
+        {
+            system("cls");
+            ShowListUsersScreen();
+            GoBackToManageUserMenue();
+            break;
+        }
+        case enManageUsersMenueOptions::eAddNewUser:
+        {
+            system("cls");
+            ShowAddNewUserScreen();
+            GoBackToManageUserMenue();
+            break;
+        }
+        case enManageUsersMenueOptions::eDeleteUser:
+        {
+            system("cls");
+            ShowDeleteUerScreen();
+            GoBackToManageUserMenue();
+            break;
+        }
+        case enManageUsersMenueOptions::eUpdateUser:
+        {
+            system("cls");
+            ShowUpdateUserScreen();
+            GoBackToManageUserMenue();
+            break;
+        }
+        case enManageUsersMenueOptions::eFindUser:
+        {
+            system("cls");
+            ShowFindUserScreen();
+            GoBackToManageUserMenue();
+            break;
+        }
+        case enManageUsersMenueOptions::eMaineMenue:
+        {
+            system("cls");
             ShowMainMenue();
             break;
         }
