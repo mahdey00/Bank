@@ -14,6 +14,8 @@ void ShowTransactionMenue();
 
 void ShowManageUsersMenue();
 
+void Login();
+
 struct stPermission{
     short ListClients = 1;
     short AddNewClient = 2;
@@ -951,7 +953,8 @@ enum enMainMenueOptions
     eUpdateClient = 4,
     eFindClient = 5,
     eTransaction =6,
-    eExit = 7
+    eManageUsers = 7,
+    eLogout = 8
 };
 
 enum enTransactionMenueOptions
@@ -1062,10 +1065,16 @@ void PerfromMainMenueOption(enMainMenueOptions MainMenueOption)
         ShowTransactionMenue();
         break;
     }
-    case enMainMenueOptions::eExit:
+    case enMainMenueOptions::eManageUsers:
     {
         system("cls");
-        ShowEndScreen();
+        ShowManageUsersMenue();
+        break;
+    }
+    case enMainMenueOptions::eLogout:
+    {
+        system("cls");
+        Login();
         break;
     }
 }
