@@ -6,7 +6,7 @@
 using namespace std;
 const string ClientsFileName = "Clients.txt";
 
-const string UsersFileName = "Users.txt";
+const string UsersFileName = "User.txt";
 
 void ShowMainMenue();
 
@@ -664,7 +664,7 @@ bool DeleteUserByUserName(string UserName, vector<stUser> &vUsers)
         if (Answer == 'y' || Answer == 'Y')
         {
             MarkUserForDeleteByUserName(UserName, vUsers);
-            SaveUsersDataToFile(ClientsFileName, vUsers);
+            SaveUsersDataToFile(UsersFileName, vUsers);
             // Refresh Clients
             vUsers = LoadUsersDataFromFile(UsersFileName);
             cout << "\n\nUser Deleted Successfully.";
@@ -764,7 +764,7 @@ bool UpdateUserByUsername(string UserName, vector<stUser> &vUsers)
                     break;
                 }
             }
-            SaveUsersDataToFile(ClientsFileName, vUsers);
+            SaveUsersDataToFile(UsersFileName, vUsers);
             cout << "\n\nUser Updated Successfully.";
             return true;
         }
